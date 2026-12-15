@@ -19,7 +19,7 @@ echo "=== [CI STEP 2] Running GVSoC Simulation (pulp-open) ==="
 cd "$GVSOC_DIR"
 gvsoc --target-dir=pulp --target=pulp-open \
       --binary="$FIRMWARE_DIR/build/test.elf" \
-      --trace=spiflash --trace=spim0 run | tee simulation_output.log
+      run | tee simulation_output.log
 
 echo "=== [CI STEP 3] Automated Verification Gate ==="
 if grep -q "SUKSES Custom IP: terbaca 0x12345678" simulation_output.log && \
