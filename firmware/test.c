@@ -162,6 +162,8 @@ void run_tests(void) {
         print_str("  -> PERINGATAN: Data SPI Flash belum cocok.\n");
     }
 
+    // Beri sinyal End-of-Computation (EOC) ke GVSoC agar simulasi berhenti bersih (exit 0)
+    *(volatile uint32_t *)0x1A1040A0 = (1U << 31) | 0;
     while (1);
 }
 
