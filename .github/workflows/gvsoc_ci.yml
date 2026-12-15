@@ -40,6 +40,8 @@ jobs:
           source .venv/bin/activate
           pip install -r core/requirements.txt
           pip install -r gapy/requirements.txt
+          if [ -f pulp/requirements.txt ]; then pip install -r pulp/requirements.txt; fi
+          pip install psutil
           make all TARGETS=pulp-open
 
       - name: Run Automated Firmware & Peripheral Verification
