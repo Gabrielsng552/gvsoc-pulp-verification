@@ -43,8 +43,6 @@ jobs:
           if [ -f pulp/requirements.txt ]; then pip install -r pulp/requirements.txt; fi
           pip install psutil
           make build TARGETS=pulp-open
-          find build -name "gen_ips_custom*.so" -exec cp -v {} install/models/ \;
-          ls -la install/models/gen_ips_custom* || true
 
       - name: Run Automated Firmware & Peripheral Verification
         run: |

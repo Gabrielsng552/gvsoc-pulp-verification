@@ -1,12 +1,8 @@
-import os
 import gvsoc.systree
 
 class DummyIpRtl(gvsoc.systree.Component):
     def __init__(self, parent, name):
         super().__init__(parent, name)
-
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        obj_dir = os.path.join(current_dir, 'obj_dir')
 
         # Daftarkan wrapper, file C++ hasil Verilator, dan runtime Verilator
         self.add_sources([
@@ -22,9 +18,8 @@ class DummyIpRtl(gvsoc.systree.Component):
             '/usr/share/verilator/include/verilated_threads.cpp',
         ])
 
-        # Daftarkan direktori header Verilator secara dinamis
+        # Gunakan path header Verilator standar yang konstan agar hash modul identik antara build dan runtime
         self.add_c_flags([
-            f'-I{obj_dir}',
             '-I/usr/share/verilator/include',
             '-I/usr/share/verilator/include/vltstd',
         ])
