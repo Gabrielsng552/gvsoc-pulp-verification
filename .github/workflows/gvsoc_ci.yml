@@ -1,0 +1,45 @@
+name: GVSoC PULP-Open Hardware & Software Verification CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  verify-gvsoc-stack:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout Verification Repository
+        uses: actions/checkout@v4
+
+      - name: Install System Dependencies & RISC-V Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build git \
+            python3 python3-pip python3-venv libsdl2-dev \
+            gcc-riscv64-unknown-elf
+
+      - name: Clone Upstream GVSoC & Apply Custom SoC/Board Patches
+        run: |
+          git clone --recursive https://github.com/gvsoc/gvsoc.git gvsoc_workspace
+          cd gvsoc_workspace/pulp
+          git apply "${{ github.workspace }}/patches/pulp_custom_ip_board.patch"
+          mkdir -p models/ips/custom
+          cp -r "${{ github.workspace }}/custom_ip/"* models/ips/custom/
+
+      - name: Build GVSoC Simulator (Target pulp-open)
+        run: |
+          cd gvsoc_workspace
+          python3 -m venv .venv
+          source .venv/bin/activate
+          pip install -r core/requirements.txt
+          pip install -r gapy/requirements.txt
+          make all TARGETS=pulp-open
+
+      - name: Run Automated Firmware & Peripheral Verification
+        run: |
+          source gvsoc_workspace/.venv/bin/activate
+          export PATH="$PWD/gvsoc_workspace/install/bin:$PATH"
+          ./scripts/verify_ci.sh "$PWD/gvsoc_workspace" "$PWD/firmware"

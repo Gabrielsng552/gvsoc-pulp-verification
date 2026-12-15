@@ -1,0 +1,4 @@
+firmware/build/
+simulation_output.log
+*.elf
+*.o
