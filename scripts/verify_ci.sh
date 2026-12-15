@@ -17,7 +17,7 @@ make
 
 echo "=== [CI STEP 2] Running GVSoC Simulation (pulp-open) ==="
 cd "$GVSOC_DIR"
-gvsoc --target-dir=pulp --target=pulp-open \
+gvsoc --target=pulp-open \
       --binary="$FIRMWARE_DIR/build/test.elf" \
       run | tee simulation_output.log
 
