@@ -19,7 +19,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential cmake ninja-build git \
             python3 python3-pip python3-venv libsdl2-dev \
-            gcc-riscv64-unknown-elf
+            gcc-riscv64-unknown-elf verilator
 
       - name: Clone Upstream GVSoC & Apply Custom SoC/Board Configurations
         run: |
