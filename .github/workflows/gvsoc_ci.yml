@@ -42,7 +42,7 @@ jobs:
           pip install -r gapy/requirements.txt
           if [ -f pulp/requirements.txt ]; then pip install -r pulp/requirements.txt; fi
           pip install psutil
-          make build TARGETS=pulp-open
+          make build DEBUG=1 TARGETS=pulp-open
 
       - name: Run Automated Firmware & Peripheral Verification
         run: |
